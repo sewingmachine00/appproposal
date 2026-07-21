@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>학생용 앱 기획서 작성기</title>
+  <!-- html2canvas 라이브러리 (이미지 저장용) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --primary-color: #4a90e2;
+      --primary-hover: #357abd;
+      --vibe-color: #8b5cf6;
+      --vibe-hover: #7c3aed;
+      --success-color: #22c55e;
+      --success-hover: #16a34a;
+      --danger-color: #ef4444;
+      --danger-hover: #dc2626;
+      --bg-color: #eef2f5;
+      --paper-bg: #ffffff;
+      --text-main: #2c3e50;
+      --text-sub: #7f8c8d;
+      --border-color: #cbd5e1;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-color);
+      margin: 0;
+      padding: 30px 15px;
+      color: #333;
+    }
+
+    .paper {
+      max-width: 840px;
+      margin: 0 auto;
+      background: var(--paper-bg);
+      padding: 40px;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .header {
+      border-bottom: 3px solid var(--primary-color);
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .header h1 {
+      margin: 0 0 10px 0;
+      color: var(--text-main);
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .header p {
+      margin: 0;
+      color: var(--text-sub);
+      font-size: 14px;
+    }
+
+    .student-info {
+      display: flex;
+      gap: 15px;
+      background: #f8f9fa;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 25px;
+      border: 1px solid #e9ecef;
+    }
+    .student-info .info-field {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .student-info label {
+      font-weight: bold;
+      white-space: nowrap;
+      color: #34495e;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 28px;
+    }
+    .form-group label.main-label {
+      display: block;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+    .form-group .guide {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+      display: block;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-family: inherit;
+      transition: all 0.2s ease-in-out;
+      background-color: #fff;
+    }
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.15);
+      outline: none;
+    }
+    textarea {
+      height: 90px;
+      resize: vertical;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fafbfc;
+      padding: 10px 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .feature-badge {
+      background: var(--primary-color);
+      color: white;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .feature-item input[type="text"] {
+      flex: 1;
+      margin: 0;
+    }
+
+    .btn-remove-feature {
+      background: #fee2e2;
+      color: var(--danger-color);
+      border: 1px solid #fca5a5;
+      padding: 10px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn-remove-feature:hover {
+      background: var(--danger-color);
+      color: #ffffff;
+      border-color: var(--danger-color);
+    }
+
+    .btn-add-feature {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f0f7ff;
+      color: var(--primary-color);
+      border: 1px dashed var(--primary-color);
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+      justify-content: center;
+    }
+    .btn-add-feature:hover {
+      background: var(--primary-color);
+      color: #ffffff;
+    }
+
+    .category-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s;
+    }
+    .category-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: #f1f5f9;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .category-chip:hover {
+      background: #e2e8f0;
+    }
+    .category-chip input[type="radio"] {
+      margin: 0;
+      cursor: pointer;
+    }
+    .category-chip.active {
+      background: var(--primary-color);
+      color: #ffffff;
+      border-color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    .canvas-section {
+      background: #f8f9fa;
+      border: 2px dashed var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      padding: 10px 16px;
+      border-radius: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 15px;
+      max-width: 100%;
+    }
+    .toolbar label {
+      font-size: 13px;
+      margin: 0;
+      font-weight: 600;
+    }
+    .toolbar input[type="color"] {
+      border: none;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      background: none;
+    }
+    .toolbar input[type="range"] {
+      width: 70px;
+    }
+    .tool-btn {
+      padding: 6px 10px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .tool-btn:hover {
+      background: #f3f4f6;
+    }
+    .tool-btn.active {
+      background: var(--primary-color);
+      color: #ffffff;
+      border-color: var(--primary-color);
+    }
+    .tool-btn.danger {
+      color: var(--danger-color);
+      border-color: #fca5a5;
+    }
+    .tool-btn.danger:hover {
+      background: #fee2e2;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+    }
+    #wireframeCanvas {
+      background: #ffffff;
+      border: 3px solid #1e293b;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      cursor: crosshair;
+      touch-action: none;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .canvas-hint {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #64748b;
+      text-align: center;
+    }
+
+    .actions {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 35px;
+    }
+    .btn-action {
+      border: none;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-download {
+      background: var(--success-color);
+      color: white;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+    }
+    .btn-download:hover {
+      background: var(--success-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-vibe-prompt {
+      background: var(--vibe-color);
+      color: white;
+      box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+    }
+    .btn-vibe-prompt:hover {
+      background: var(--vibe-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Modal Overlay */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.2s ease-in-out;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-box {
+      background: white;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      width: 90%;
+      max-width: 520px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+    .modal-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .btn-modal-cancel {
+      background: #e2e8f0;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-modal-confirm {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .prompt-preview-box {
+      width: 100%;
+      height: 260px;
+      padding: 12px;
+      background: #1e293b;
+      color: #f1f5f9;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      resize: none;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    #toastContainer {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      z-index: 2000;
+    }
+    .toast {
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      margin-top: 8px;
+      animation: toastIn 0.3s ease-out;
+      white-space: pre-line;
+      max-width: 340px;
+      line-height: 1.5;
+    }
+
+    .input-error {
+      border-color: var(--danger-color) !important;
+      background-color: #fef2f2 !important;
+    }
+    .input-error:focus {
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25) !important;
+    }
+
+    .export-text-value {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background-color: #ffffff;
+      color: #1e293b;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: pre-wrap;
+      word-break: break-word;
+      box-sizing: border-box;
+    }
+
+    @keyframes toastIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="paper" id="planningPaper">
+    
+    <div class="header">
+      <h1>📱 앱 기획서 (App Proposal)</h1>
+      <p class="header-guide">우리 팀의 아이디어를 구체적으로 정리하고 화면을 설계해봅시다.</p>
+    </div>
+
+    <!-- 0. 학생 정보 -->
+    <div class="student-info">
+      <div class="info-field">
+        <label for="studentId">학번:</label>
+        <input type="text" id="studentId" placeholder="예: 31020">
+      </div>
+      <div class="info-field">
+        <label for="studentName">이름(팀명):</label>
+        <input type="text" id="studentName" placeholder="예: 홍길동 (또는 아이디어팀)">
+      </div>
+    </div>
+
+    <div class="form-group" id="categoryFormGroup">
+      <label class="main-label">분야 선택</label>
+      <span class="guide">앱의 주제와 어울리는 분야를 선택하거나 직접 입력해 주세요.</span>
+      <div class="category-group" id="categoryGroup">
+        <label class="category-chip">
+          <input type="radio" name="appCategory" value="지구 환경" onchange="toggleCustomCategory()"> 🌍 지구 환경
+        </label>
+        <label class="category-chip">
+          <input type="radio" name="appCategory" value="가정생활" onchange="toggleCustomCategory()"> 🏠 가정생활
+        </label>
+        <label class="category-chip">
+          <input type="radio" name="appCategory" value="건강" onchange="toggleCustomCategory()"> ❤️ 건강
+        </label>
+        <label class="category-chip">
+          <input type="radio" name="appCategory" value="취미" onchange="toggleCustomCategory()"> 🎨 취미
+        </label>
+        <label class="category-chip">
+          <input type="radio" name="appCategory" value="학교" onchange="toggleCustomCategory()"> 🏫 학교
+        </label>
+        <label class="category-chip">
+          <input type="radio" name="appCategory" value="custom" onchange="toggleCustomCategory()"> ✏️ 기타 (직접 입력)
+        </label>
+      </div>
+      <input type="text" id="customCategoryInput" placeholder="분야를 직접 입력하세요 (예: 금융, 교통, 게임 등)" style="display: none; margin-top: 10px;">
+    </div>
+
+    <!-- 1. 앱 이름 및 한 줄 소개 -->
+    <div class="form-group">
+      <label for="appName" class="main-label">1. 앱 이름 및 한 줄 소개</label>
+      <span class="guide">앱의 특징이 한눈에 드러나는 이름과 간결한 설명을 적어주세요.</span>
+      <input type="text" id="appName" placeholder="예: 스쿨메이트 - 수행평가 D-Day 및 팀원 과제 관리 앱">
+    </div>
+
+    <!-- 2. 기획 배경 및 목적 -->
+    <div class="form-group">
+      <label for="appPurpose" class="main-label">2. 기획 배경 및 목적 (Why)</label>
+      <span class="guide">어떤 일상의 불편함을 해결하기 위해 이 앱을 만들게 되었나요?</span>
+      <textarea id="appPurpose" placeholder="예: 수행평가 제출일이 겹치면 과제를 자주 누락하는 문제가 발생함. 친구들과 과제 역할을 쉽고 명확하게 나누고 알림을 받기 위해 기획함."></textarea>
+    </div>
+
+    <!-- 3. 타깃 사용자 -->
+    <div class="form-group">
+      <label for="appTarget" class="main-label">3. 주요 타깃 사용자 (Who)</label>
+      <span class="guide">이 앱을 주로 사용할 사람들은 누구인가요?</span>
+      <input type="text" id="appTarget" placeholder="예: 수행평가와 학원 일정 관리로 바쁜 중·고등학생">
+    </div>
+
+    <!-- 4. 핵심 기능 -->
+    <div class="form-group">
+      <label class="main-label">4. 주요 기능 (What)</label>
+      <span class="guide">앱에서 제공하는 주요 기능들을 적어도 하나 이상 작성해 보세요. 필요 시 추가 가능합니다.</span>
+      
+      <div id="featureList" class="feature-list">
+        <!-- 기본 기능 입력 박스들이 JavaScript로 초기화됩니다 -->
+      </div>
+
+      <button type="button" class="btn-add-feature" onclick="addFeatureBox()">
+        ➕ 기능 추가하기
+      </button>
+    </div>
+
+    <div class="form-group">
+      <label class="main-label">5. 메인 화면 설계 (Wireframe)</label>
+      <span class="guide">도형(사각형, 원, 선)과 텍스트를 자유롭게 배치해보세요. '👆 선택/이동' 도구로 요소 위치를 드래그하여 옮길 수 있습니다.</span>
+      
+      <div class="canvas-section">
+        <div class="toolbar">
+          <label for="colorPicker">선 색상</label>
+          <input type="color" id="colorPicker" value="#000000" onchange="updateSelectedColor()">
+          
+          <label for="enableFill" style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; margin-left: 4px;">
+            <input type="checkbox" id="enableFill" onchange="toggleFillOption()"> 🎨 면 채우기
+          </label>
+          <input type="color" id="fillColorPicker" value="#bfdbfe" title="면 채우기 색상" onchange="updateSelectedFill()">
+
+          <label for="brushSize">굵기</label>
+          <input type="range" id="brushSize" min="1" max="15" value="3">
+          
+          <button type="button" class="tool-btn active" id="penBtn" onclick="setTool('pen')">✏️ 자유 펜</button>
+          <button type="button" class="tool-btn" id="rectBtn" onclick="setTool('rect')">🔲 사각형</button>
+          <button type="button" class="tool-btn" id="circleBtn" onclick="setTool('circle')">⭕ 원</button>
+          <button type="button" class="tool-btn" id="lineBtn" onclick="setTool('line')">➖ 선</button>
+          <button type="button" class="tool-btn" onclick="openTextModal()">🔤 텍스트 추가</button>
+          <button type="button" class="tool-btn" id="selectBtn" onclick="setTool('select')">👆 선택/이동</button>
+          <button type="button" class="tool-btn" id="eraserBtn" onclick="setTool('eraser')">🧹 지우개</button>
+          <button type="button" class="tool-btn danger" onclick="deleteSelectedElement()">🗑️ 선택 삭제</button>
+          <button type="button" class="tool-btn danger" onclick="openConfirmModal()">🗑️ 전체 지우기</button>
+        </div>
+
+        <div class="canvas-wrapper">
+          <canvas id="wireframeCanvas" width="720" height="420"></canvas>
+        </div>
+        <div class="canvas-hint" id="canvasHint">💡 '선택/이동' 버튼을 누른 후 캔버스의 도형이나 글자를 드래그하여 원하는 위치로 이동하세요.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="actions">
+    <button class="btn-action btn-download" onclick="downloadPaper()">📥 기획서 이미지로 저장하기</button>
+    <button class="btn-action btn-vibe-prompt" onclick="openPromptModal()">✨ 바이브 코딩 프롬프트 생성/복사</button>
+  </div>
+
+  <div id="textModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title">🔤 캔버스에 텍스트 추가</div>
+      <p style="font-size: 13px; color: #64748b; margin-top: 0;">화면에 표시할 단어나 문장을 입력하세요.</p>
+      <input type="text" id="canvasTextInput" placeholder="예: 로그인 버튼, 프로필 사진" style="margin-top: 10px;">
+      <div style="margin-top: 10px; display: flex; align-items: center; gap: 8px;">
+        <label for="textSizeInput" style="font-size: 13px; color: #334155; font-weight: 600;">글자 크기:</label>
+        <select id="textSizeInput" style="padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 13px;">
+          <option value="13">작게 (13px)</option>
+          <option value="16" selected>보통 (16px)</option>
+          <option value="20">크게 (20px)</option>
+          <option value="26">매우 크게 (26px)</option>
+        </select>
+      </div>
+      <div class="modal-buttons">
+        <button class="btn-modal-cancel" onclick="closeTextModal()">취소</button>
+        <button class="btn-modal-confirm" onclick="applyTextToCanvas()">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title">🗑️ 캔버스 지우기</div>
+      <p style="font-size: 14px; color: #475569; margin: 0;">그린 모든 도형, 글자, 펜 선을 지우고 초기화하시겠습니까?</p>
+      <div class="modal-buttons">
+        <button class="btn-modal-cancel" onclick="closeConfirmModal()">취소</button>
+        <button class="btn-modal-confirm" style="background: var(--danger-color);" onclick="confirmClearCanvas()">지우기</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="promptModal" class="modal-overlay">
+    <div class="modal-box" style="max-width: 600px;">
+      <div class="modal-title">🤖 AI 바이브 코딩 프롬프트</div>
+      <p style="font-size: 13px; color: #64748b; margin-top: 0; margin-bottom: 12px;">
+        작성한 기획서를 바탕으로 자동 생성된 AI 프롬프트입니다. 아래 상자에서 문구를 직접 수정한 후 복사 버튼을 눌러 Cursor, Lovable, v0, ChatGPT 등에 붙여넣어 보세요!
+      </p>
+      <!-- readonly 속성을 제거하여 자유롭게 수정 가능하도록 설정 -->
+      <textarea id="promptPreviewText" class="prompt-preview-box"></textarea>
+      <div class="modal-buttons">
+        <button class="btn-modal-cancel" onclick="closePromptModal()">닫기</button>
+        <button class="btn-modal-confirm" style="background: var(--vibe-color);" onclick="copyPromptToClipboard()">📋 프롬프트 복사하기</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer"></div>
+
+  <script>
+    const canvas = document.getElementById('wireframeCanvas');
+    const ctx = canvas.getContext('2d');
+    const colorPicker = document.getElementById('colorPicker');
+    const brushSize = document.getElementById('brushSize');
+    const featureList = document.getElementById('featureList');
+
+    const toolButtons = {
+      pen: document.getElementById('penBtn'),
+      rect: document.getElementById('rectBtn'),
+      circle: document.getElementById('circleBtn'),
+      line: document.getElementById('lineBtn'),
+      select: document.getElementById('selectBtn'),
+      eraser: document.getElementById('eraserBtn')
+    };
+
+    let isDrawing = false;
+    let isDragging = false;
+    let currentTool = 'pen';
+    let startPos = { x: 0, y: 0 };
+    let tempShape = null;
+
+    let elements = [];
+    let selectedElement = null;
+    let dragOffset = { x: 0, y: 0 };
+
+    const defaultFeaturePlaceholders = [
+      "예: 과제 D-Day 자동 계산 및 알림 기능",
+      "예: 팀 프로젝트 역할 분담 및 진행률 체크 기능",
+      "예: 과제 참고자료 공유 게시판"
+    ];
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function updateFeatureNumbers() {
+      const items = featureList.querySelectorAll('.feature-item');
+      items.forEach((item, index) => {
+        const badge = item.querySelector('.feature-badge');
+        if (badge) {
+          badge.textContent = `기능 ${index + 1}`;
+        }
+      });
+    }
+
+    function toggleCustomCategory() {
+      const selectedRadio = document.querySelector('input[name="appCategory"]:checked');
+      const customInput = document.getElementById('customCategoryInput');
+      const chips = document.querySelectorAll('.category-chip');
+
+      chips.forEach(chip => {
+        const radio = chip.querySelector('input[type="radio"]');
+        if (radio && radio.checked) {
+          chip.classList.add('active');
+        } else {
+          chip.classList.remove('active');
+        }
+      });
+
+      if (selectedRadio && selectedRadio.value === 'custom') {
+        customInput.style.display = 'block';
+        customInput.focus();
+      } else {
+        customInput.style.display = 'none';
+        customInput.classList.remove('input-error');
+      }
+
+      document.getElementById('categoryGroup').classList.remove('input-error');
+    }
+
+    function getSelectedCategory() {
+      const selectedRadio = document.querySelector('input[name="appCategory"]:checked');
+      if (!selectedRadio) return '';
+      if (selectedRadio.value === 'custom') {
+        return document.getElementById('customCategoryInput').value.trim();
+      }
+      return selectedRadio.value;
+    }
+
+    function addFeatureBox(placeholderText = '앱에서 제공할 주요 기능을 입력하세요.', value = '') {
+      const itemDiv = document.createElement('div');
+      itemDiv.className = 'feature-item';
+
+      const badge = document.createElement('span');
+      badge.className = 'feature-badge';
+      badge.textContent = '기능';
+
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.placeholder = placeholderText;
+      input.value = value;
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'btn-remove-feature';
+      removeBtn.innerHTML = '✕ 삭제';
+      removeBtn.onclick = function() {
+        if (featureList.children.length <= 1) {
+          showToast('최소 한 개 이상의 주요 기능 박스가 필요합니다.');
+          return;
+        }
+        itemDiv.remove();
+        updateFeatureNumbers();
+      };
+
+      itemDiv.appendChild(badge);
+      itemDiv.appendChild(input);
+      itemDiv.appendChild(removeBtn);
+
+      featureList.appendChild(itemDiv);
+      updateFeatureNumbers();
+    }
+
+    document.addEventListener('input', function(e) {
+      if (e.target.classList.contains('input-error')) {
+        e.target.classList.remove('input-error');
+      }
+    });
+
+    function initFeatures() {
+      featureList.innerHTML = '';
+      defaultFeaturePlaceholders.forEach(ph => addFeatureBox(ph));
+    }
+
+    function drawBrowserGuide() {
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(0, 0, canvas.width, 36);
+
+      const dots = [
+        { x: 18, color: '#ef4444' },
+        { x: 32, color: '#f59e0b' },
+        { x: 46, color: '#22c55e' }
+      ];
+      dots.forEach(d => {
+        ctx.fillStyle = d.color;
+        ctx.beginPath();
+        ctx.arc(d.x, 18, 5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(65, 7, canvas.width - 130, 22, 6);
+      } else {
+        ctx.fillRect(65, 7, canvas.width - 130, 22);
+      }
+      ctx.fill();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px Pretendard, sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🔒 https://www.my-app-website.com', 75, 18);
+
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, 36);
+      ctx.lineTo(canvas.width, 36);
+      ctx.stroke();
+    }
+
+    function getElementBounds(el) {
+      if (!el) return null;
+
+      if (el.type === 'text') {
+        ctx.font = `${el.fontSize || 16}px Pretendard, sans-serif`;
+        const metrics = ctx.measureText(el.text);
+        const w = metrics.width || 50;
+        const h = el.fontSize || 16;
+        return { x: el.x, y: el.y, w: w, h: h };
+      } else if (el.type === 'rect') {
+        const rx = el.w < 0 ? el.x + el.w : el.x;
+        const ry = el.h < 0 ? el.y + el.h : el.y;
+        return { x: rx, y: ry, w: Math.max(Math.abs(el.w), 10), h: Math.max(Math.abs(el.h), 10) };
+      } else if (el.type === 'circle') {
+        return { x: el.cx - el.r, y: el.cy - el.r, w: Math.max(el.r * 2, 10), h: Math.max(el.r * 2, 10) };
+      } else if (el.type === 'line') {
+        const lx = Math.min(el.x1, el.x2);
+        const ly = Math.min(el.y1, el.y2);
+        const lw = Math.abs(el.x2 - el.x1);
+        const lh = Math.abs(el.y2 - el.y1);
+        return { x: lx, y: ly, w: Math.max(lw, 10), h: Math.max(lh, 10) };
+      } else if (el.type === 'stroke') {
+        if (!el.points || el.points.length === 0) return null;
+        let minX = el.points[0].x, maxX = el.points[0].x;
+        let minY = el.points[0].y, maxY = el.points[0].y;
+        el.points.forEach(p => {
+          if (p.x < minX) minX = p.x;
+          if (p.x > maxX) maxX = p.x;
+          if (p.y < minY) minY = p.y;
+          if (p.y > maxY) maxY = p.y;
+        });
+        return { x: minX, y: minY, w: Math.max(maxX - minX, 10), h: Math.max(maxY - minY, 10) };
+      }
+      return null;
+    }
+
+    function redraw(skipSelectionHighlight = false) {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      drawBrowserGuide();
+
+      elements.forEach(el => {
+        ctx.strokeStyle = el.color || '#000000';
+        ctx.fillStyle = el.color || '#000000';
+        ctx.lineWidth = el.lineWidth || 2;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        if (el.type === 'stroke') {
+          if (el.points.length < 2) return;
+          ctx.beginPath();
+          ctx.moveTo(el.points[0].x, el.points[0].y);
+          for (let i = 1; i < el.points.length; i++) {
+            ctx.lineTo(el.points[i].x, el.points[i].y);
+          }
+          ctx.stroke();
+        } else if (el.type === 'rect') {
+          if (el.fill && el.fillColor) {
+            ctx.fillStyle = el.fillColor;
+            ctx.fillRect(el.x, el.y, el.w, el.h);
+          }
+          ctx.beginPath();
+          ctx.strokeRect(el.x, el.y, el.w, el.h);
+        } else if (el.type === 'circle') {
+          ctx.beginPath();
+          ctx.arc(el.cx, el.cy, el.r, 0, Math.PI * 2);
+          if (el.fill && el.fillColor) {
+            ctx.fillStyle = el.fillColor;
+            ctx.fill();
+          }
+          ctx.stroke();
+        } else if (el.type === 'line') {
+          ctx.beginPath();
+          ctx.moveTo(el.x1, el.y1);
+          ctx.lineTo(el.x2, el.y2);
+          ctx.stroke();
+        } else if (el.type === 'text') {
+          ctx.font = `${el.fontSize || 16}px Pretendard, sans-serif`;
+          ctx.textBaseline = 'top';
+          ctx.fillText(el.text, el.x, el.y);
+        }
+      });
+
+      if (tempShape) {
+        ctx.strokeStyle = tempShape.color;
+        ctx.lineWidth = tempShape.lineWidth;
+        if (tempShape.type === 'rect') {
+          if (tempShape.fill && tempShape.fillColor) {
+            ctx.fillStyle = tempShape.fillColor;
+            ctx.fillRect(tempShape.x, tempShape.y, tempShape.w, tempShape.h);
+          }
+          ctx.strokeRect(tempShape.x, tempShape.y, tempShape.w, tempShape.h);
+        } else if (tempShape.type === 'circle') {
+          ctx.beginPath();
+          ctx.arc(tempShape.cx, tempShape.cy, tempShape.r, 0, Math.PI * 2);
+          if (tempShape.fill && tempShape.fillColor) {
+            ctx.fillStyle = tempShape.fillColor;
+            ctx.fill();
+          }
+          ctx.stroke();
+        } else if (tempShape.type === 'line') {
+          ctx.beginPath();
+          ctx.moveTo(tempShape.x1, tempShape.y1);
+          ctx.lineTo(tempShape.x2, tempShape.y2);
+          ctx.stroke();
+        }
+      }
+
+      if (!skipSelectionHighlight && selectedElement && (currentTool === 'select' || isDragging)) {
+        const bounds = getElementBounds(selectedElement);
+        if (bounds) {
+          ctx.save();
+          ctx.strokeStyle = '#3b82f6';
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([5, 5]);
+          ctx.strokeRect(bounds.x - 5, bounds.y - 5, bounds.w + 10, bounds.h + 10);
+          ctx.restore();
+        }
+      }
+    }
+
+    function initCanvas() {
+      elements = [];
+      selectedElement = null;
+      redraw();
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function findElementAt(x, y) {
+      for (let i = elements.length - 1; i >= 0; i--) {
+        const el = elements[i];
+        const bounds = getElementBounds(el);
+        if (bounds) {
+          const padding = 8;
+          if (x >= bounds.x - padding && x <= bounds.x + bounds.w + padding &&
+              y >= bounds.y - padding && y <= bounds.y + bounds.h + padding) {
+            return el;
+          }
+        }
+      }
+      return null;
+    }
+
+    function moveElement(el, dx, dy) {
+      if (!el) return;
+      if (el.type === 'text' || el.type === 'rect') {
+        el.x += dx;
+        el.y += dy;
+      } else if (el.type === 'circle') {
+        el.cx += dx;
+        el.cy += dy;
+      } else if (el.type === 'line') {
+        el.x1 += dx;
+        el.y1 += dy;
+        el.x2 += dx;
+        el.y2 += dy;
+      } else if (el.type === 'stroke') {
+        el.points.forEach(p => {
+          p.x += dx;
+          p.y += dy;
+        });
+      }
+    }
+
+    function startDrawing(e) {
+      const pos = getPos(e);
+      startPos = pos;
+      isDrawing = true;
+
+      if (currentTool === 'select') {
+        const hit = findElementAt(pos.x, pos.y);
+        if (hit) {
+          selectedElement = hit;
+          isDragging = true;
+          dragOffset = { x: pos.x, y: pos.y };
+        } else {
+          selectedElement = null;
+        }
+        redraw();
+        return;
+      }
+
+      if (currentTool === 'eraser') {
+        const hit = findElementAt(pos.x, pos.y);
+        if (hit) {
+          elements = elements.filter(el => el !== hit);
+          if (selectedElement === hit) selectedElement = null;
+          showToast('해당 요소가 삭제되었습니다.');
+          redraw();
+        }
+        return;
+      }
+
+      if (currentTool === 'pen') {
+        const newStroke = {
+          id: Date.now(),
+          type: 'stroke',
+          color: colorPicker.value,
+          lineWidth: parseInt(brushSize.value),
+          points: [pos]
+        };
+        elements.push(newStroke);
+        selectedElement = newStroke;
+      }
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pos = getPos(e);
+
+      if (currentTool === 'select' && isDragging && selectedElement) {
+        const dx = pos.x - dragOffset.x;
+        const dy = pos.y - dragOffset.y;
+        moveElement(selectedElement, dx, dy);
+        dragOffset = pos;
+        redraw();
+        return;
+      }
+
+      if (currentTool === 'pen') {
+        const currentStroke = elements[elements.length - 1];
+        if (currentStroke && currentStroke.type === 'stroke') {
+          currentStroke.points.push(pos);
+          redraw();
+        }
+        return;
+      }
+
+      const isFillActive = document.getElementById('enableFill').checked;
+      const currentFillColor = document.getElementById('fillColorPicker').value;
+
+      if (currentTool === 'rect') {
+        tempShape = {
+          type: 'rect',
+          color: colorPicker.value,
+          fill: isFillActive,
+          fillColor: currentFillColor,
+          lineWidth: parseInt(brushSize.value),
+          x: startPos.x,
+          y: startPos.y,
+          w: pos.x - startPos.x,
+          h: pos.y - startPos.y
+        };
+        redraw();
+      } else if (currentTool === 'circle') {
+        const radius = Math.hypot(pos.x - startPos.x, pos.y - startPos.y);
+        tempShape = {
+          type: 'circle',
+          color: colorPicker.value,
+          fill: isFillActive,
+          fillColor: currentFillColor,
+          lineWidth: parseInt(brushSize.value),
+          cx: startPos.x,
+          cy: startPos.y,
+          r: radius
+        };
+        redraw();
+      } else if (currentTool === 'line') {
+        tempShape = {
+          type: 'line',
+          color: colorPicker.value,
+          lineWidth: parseInt(brushSize.value),
+          x1: startPos.x,
+          y1: startPos.y,
+          x2: pos.x,
+          y2: pos.y
+        };
+        redraw();
+      }
+    }
+
+    function toggleFillOption() {
+      if (selectedElement && (selectedElement.type === 'rect' || selectedElement.type === 'circle')) {
+        selectedElement.fill = document.getElementById('enableFill').checked;
+        selectedElement.fillColor = document.getElementById('fillColorPicker').value;
+        redraw();
+      }
+    }
+
+    function updateSelectedFill() {
+      document.getElementById('enableFill').checked = true;
+      if (selectedElement && (selectedElement.type === 'rect' || selectedElement.type === 'circle')) {
+        selectedElement.fill = true;
+        selectedElement.fillColor = document.getElementById('fillColorPicker').value;
+        redraw();
+      }
+    }
+
+    function updateSelectedColor() {
+      if (selectedElement) {
+        selectedElement.color = colorPicker.value;
+        redraw();
+      }
+    }
+
+    function stopDrawing() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      isDragging = false;
+
+      if (tempShape) {
+        const newElement = { ...tempShape, id: Date.now() };
+        elements.push(newElement);
+        selectedElement = newElement;
+        tempShape = null;
+        redraw();
+      }
+    }
+
+    canvas.addEventListener('mousedown', startDrawing);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseup', stopDrawing);
+    canvas.addEventListener('mouseleave', stopDrawing);
+
+    canvas.addEventListener('touchstart', startDrawing);
+    canvas.addEventListener('touchmove', draw);
+    canvas.addEventListener('touchend', stopDrawing);
+
+    function setTool(tool) {
+      currentTool = tool;
+      Object.keys(toolButtons).forEach(t => {
+        if (toolButtons[t]) {
+          if (t === tool) {
+            toolButtons[t].classList.add('active');
+          } else {
+            toolButtons[t].classList.remove('active');
+          }
+        }
+      });
+
+      const hintEl = document.getElementById('canvasHint');
+      if (tool === 'select') {
+        hintEl.textContent = "💡 이동할 글자나 도형을 클릭한 채 드래그하여 위치를 옮겨보세요.";
+      } else if (tool === 'rect' || tool === 'circle' || tool === 'line') {
+        hintEl.textContent = "💡 캔버스 위에서 마우스를 드래그하여 원하는 모양을 완성해보세요.";
+      } else if (tool === 'eraser') {
+        hintEl.textContent = "💡 지우고 싶은 글자나 도형을 클릭하여 지우세요.";
+      } else {
+        hintEl.textContent = "💡 '선택/이동' 버튼을 누른 후 캔버스의 도형이나 글자를 드래그하여 원하는 위치로 이동하세요.";
+      }
+    }
+
+    function deleteSelectedElement() {
+      if (!selectedElement) {
+        showToast('삭제할 도형이나 글자를 먼저 선택해주세요. (👆 선택/이동)');
+        return;
+      }
+      elements = elements.filter(el => el !== selectedElement);
+      selectedElement = null;
+      redraw();
+      showToast('선택한 항목이 삭제되었습니다.');
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2500);
+    }
+
+    function openTextModal() {
+      document.getElementById('canvasTextInput').value = '';
+      document.getElementById('textModal').classList.add('active');
+      setTimeout(() => document.getElementById('canvasTextInput').focus(), 100);
+    }
+
+    function closeTextModal() {
+      document.getElementById('textModal').classList.remove('active');
+    }
+
+    function applyTextToCanvas() {
+      const text = document.getElementById('canvasTextInput').value.trim();
+      const size = parseInt(document.getElementById('textSizeInput').value) || 16;
+      if (text) {
+        const textElement = {
+          id: Date.now(),
+          type: 'text',
+          text: text,
+          fontSize: size,
+          color: colorPicker.value,
+          x: 40,
+          y: 70
+        };
+        elements.push(textElement);
+        selectedElement = textElement;
+        setTool('select');
+        redraw();
+        showToast('텍스트가 추가되었습니다!\n드래그하여 원하는 위치로 이동하세요.');
+      }
+      closeTextModal();
+    }
+
+    function openConfirmModal() {
+      document.getElementById('confirmModal').classList.add('active');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.remove('active');
+    }
+
+    function confirmClearCanvas() {
+      initCanvas();
+      closeConfirmModal();
+      showToast('캔버스가 초기화되었습니다.');
+    }
+
+    function validateFormInputs() {
+      document.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
+
+      const requiredFields = [
+        { id: 'studentId', name: '학번' },
+        { id: 'studentName', name: '이름(팀명)' },
+        { id: 'appName', name: '1. 앱 이름 및 한 줄 소개' },
+        { id: 'appPurpose', name: '2. 기획 배경 및 목적' },
+        { id: 'appTarget', name: '3. 주요 타깃 사용자' }
+      ];
+
+      const missingList = [];
+
+      requiredFields.forEach(field => {
+        const el = document.getElementById(field.id);
+        if (!el || !el.value.trim()) {
+          missingList.push(field.name);
+          if (el) el.classList.add('input-error');
+        }
+      });
+
+      const selectedCategoryVal = getSelectedCategory();
+      const selectedRadio = document.querySelector('input[name="appCategory"]:checked');
+      if (!selectedRadio) {
+        missingList.push('분야 선택');
+        document.getElementById('categoryGroup').classList.add('input-error');
+      } else if (selectedRadio.value === 'custom' && !selectedCategoryVal) {
+        missingList.push('분야 직접 입력');
+        document.getElementById('customCategoryInput').classList.add('input-error');
+      }
+
+      const origFeatureInputs = Array.from(document.querySelectorAll('#featureList input[type="text"]'));
+      const filledFeatures = origFeatureInputs.map(input => input.value.trim()).filter(val => val !== '');
+
+      if (filledFeatures.length === 0) {
+        missingList.push('4. 주요 기능 (적어도 1개 이상 작성 필요)');
+        origFeatureInputs.forEach(input => input.classList.add('input-error'));
+      }
+
+      if (missingList.length > 0) {
+        const firstError = document.querySelector('.input-error');
+        if (firstError) {
+          firstError.focus();
+          firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        showToast('⚠️ 작성되지 않은 항목이 있습니다:\n\n• ' + missingList.join('\n• '));
+        return null;
+      }
+
+      return {
+        studentId: document.getElementById('studentId').value.trim(),
+        studentName: document.getElementById('studentName').value.trim(),
+        category: selectedCategoryVal,
+        appName: document.getElementById('appName').value.trim(),
+        appPurpose: document.getElementById('appPurpose').value.trim(),
+        appTarget: document.getElementById('appTarget').value.trim(),
+        features: filledFeatures
+      };
+    }
+
+    function openPromptModal() {
+      const formData = validateFormInputs();
+      if (!formData) return;
+
+      const featureListText = formData.features
+        .map((feat, i) => (i + 1) + '. ' + feat)
+        .join('\n');
+
+      const vibePrompt = '[역할 설정]\n' +
+        '당신은 최고 수준의 프론트엔드 웹 개발자입니다. 아래 기획서를 바탕으로 완성도 높고 세련된 웹 애플리케이션(단일 HTML 파일)을 구현해 주세요.\n\n' +
+        '[프로젝트 개요]\n' +
+        '- 앱 이름 및 한 줄 소개: ' + formData.appName + '\n' +
+        '- 분야: ' + formData.category + '\n' +
+        '- 타깃 사용자: ' + formData.appTarget + '\n\n' +
+        '[기획 배경 및 목적]\n' +
+        formData.appPurpose + '\n\n' +
+        '[주요 핵심 기능]\n' +
+        featureListText + '\n\n' +
+        '[화면 구성 및 UI/UX 요구사항]\n' +
+        '- 반응형 웹 디자인 (모바일 및 데스크톱 모두 최적화)\n' +
+        '- Tailwind CSS 사용 및 현대적이고 깔끔한 UI/UX 구현\n' +
+        '- 직관적인 사용자 인터페이스와 부드러운 애니메이션/트랜지션 효과\n' +
+        '- 브라우저 데이터 저장(localStorage)을 활용한 상태 유지 기능 구현 (필요시)\n\n' +
+        '[기술 조건]\n' +
+        '- HTML, CSS, JavaScript가 하나의 .html 파일 내에 완전하게 작성되어 즉시 실행 가능해야 합니다.\n' +
+        '- 백엔드 서버 없이 프론트엔드 단독으로 모든 동작이 완벽하게 실행되어야 합니다.';
+
+      document.getElementById('promptPreviewText').value = vibePrompt;
+      document.getElementById('promptModal').classList.add('active');
+    }
+
+    function closePromptModal() {
+      document.getElementById('promptModal').classList.remove('active');
+    }
+
+    function copyPromptToClipboard() {
+      const promptText = document.getElementById('promptPreviewText');
+      promptText.select();
+      promptText.setSelectionRange(0, 99999);
+
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+          showToast('📋 AI 프롬프트가 클립보드에 복사되었습니다!\nCursor, v0, ChatGPT 등에 바로 붙여넣으세요.');
+          closePromptModal();
+        } else {
+          showToast('복사에 실패했습니다. 텍스트 박스를 직접 선택해 복사해 주세요.');
+        }
+      } catch (err) {
+        showToast('클립보드 접근이 제한되었습니다. 텍스트를 직접 복사해 주세요.');
+      }
+    }
+
+    function downloadPaper() {
+      const formData = validateFormInputs();
+      if (!formData) return;
+
+      const origPaper = document.getElementById('planningPaper');
+      const studentId = formData.studentId || '학번';
+      const studentName = formData.studentName || '학생';
+      const selectedCategoryVal = formData.category;
+
+      const btn = document.querySelector('.btn-download');
+      btn.innerText = '⏳ 고화질 이미지 생성 중...';
+      btn.disabled = true;
+
+      const wrapper = document.createElement('div');
+      wrapper.style.position = 'fixed';
+      wrapper.style.left = '-9999px';
+      wrapper.style.top = '0';
+      wrapper.style.width = '840px';
+      wrapper.style.zIndex = '-9999';
+
+      const clone = origPaper.cloneNode(true);
+      clone.querySelectorAll('input[type="radio"]').forEach(r => r.name = 'appCategory_clone');
+
+      const categoryGroupClone = clone.querySelector('#categoryFormGroup');
+      if (categoryGroupClone) {
+        categoryGroupClone.innerHTML = `
+          <label class="main-label">분야 (Category)</label>
+          <div class="export-text-value">${escapeHtml(selectedCategoryVal)}</div>
+        `;
+      }
+
+      wrapper.appendChild(clone);
+      document.body.appendChild(wrapper);
+
+      clone.querySelectorAll('.btn-add-feature, .btn-remove-feature, .guide, .toolbar, .canvas-hint, .header p.header-guide').forEach(el => el.remove());
+
+      const origInputs = origPaper.querySelectorAll('input[type="text"]:not(#customCategoryInput), textarea');
+      const cloneInputs = clone.querySelectorAll('input[type="text"]:not(#customCategoryInput), textarea');
+
+      origInputs.forEach((origEl, i) => {
+        const cloneEl = cloneInputs[i];
+        if (!cloneEl) return;
+
+        const div = document.createElement('div');
+        div.className = 'export-text-value';
+        div.textContent = origEl.value.trim() || '';
+        cloneEl.parentNode.replaceChild(div, cloneEl);
+      });
+
+      const cloneFeatureList = clone.querySelector('#featureList');
+      if (cloneFeatureList) {
+        cloneFeatureList.innerHTML = '';
+        formData.features.forEach((featText, idx) => {
+          const featBox = document.createElement('div');
+          featBox.style.display = 'table';
+          featBox.style.width = '100%';
+          featBox.style.marginBottom = '10px';
+          featBox.style.background = '#ffffff';
+          featBox.style.border = '1px solid #cbd5e1';
+          featBox.style.borderRadius = '8px';
+          featBox.style.padding = '12px 14px';
+          featBox.style.boxSizing = 'border-box';
+          
+          featBox.innerHTML = `
+            <div style="display: table-cell; vertical-align: middle; width: 75px; white-space: nowrap;">
+              <span style="background: #4a90e2; color: #ffffff; font-weight: bold; font-size: 13px; padding: 6px 10px; border-radius: 6px; display: inline-block;">기능 ${idx + 1}</span>
+            </div>
+            <div style="display: table-cell; vertical-align: middle; padding-left: 10px; font-size: 14px; color: #1e293b; font-weight: 500; word-break: break-word; line-height: 1.5;">
+              ${escapeHtml(featText)}
+            </div>
+          `;
+          cloneFeatureList.appendChild(featBox);
+        });
+      }
+
+      redraw(true);
+
+      const origCanvas = document.getElementById('wireframeCanvas');
+      const cloneCanvas = clone.querySelector('#wireframeCanvas');
+      if (origCanvas && cloneCanvas) {
+        const cloneCtx = cloneCanvas.getContext('2d');
+        cloneCtx.drawImage(origCanvas, 0, 0);
+      }
+
+      redraw(false);
+
+      const prevScrollY = window.scrollY;
+      window.scrollTo(0, 0);
+
+      setTimeout(() => {
+        html2canvas(clone, {
+          scale: 2,
+          backgroundColor: '#ffffff',
+          useCORS: true,
+          logging: false,
+          scrollX: 0,
+          scrollY: 0,
+          width: 840
+        }).then(renderedCanvas => {
+          const link = document.createElement('a');
+          link.download = `${studentId}_${studentName}_앱기획서.png`;
+          link.href = renderedCanvas.toDataURL('image/png');
+          link.click();
+
+          showToast('기획서가 이미지로 저장되었습니다!');
+        }).catch(err => {
+          console.error(err);
+          showToast('이미지 저장 중 오류가 발생했습니다.');
+        }).finally(() => {
+          document.body.removeChild(wrapper);
+          window.scrollTo(0, prevScrollY);
+          btn.innerText = '📥 기획서 이미지로 저장하기';
+          btn.disabled = false;
+        });
+      }, 150);
+    }
+
+    window.onload = function() {
+      initFeatures();
+      initCanvas();
+    };
+  </script>
+</body>
+</html>
